@@ -11,6 +11,16 @@
 
 ---
 
+## Engineering work you can inspect
+
+**Sabir Asheed · Backend engineering and AI infrastructure.** A legacy memory export needed to return only the records a caller could access in a particular workspace. Sabir authored the merged repair bundle, which preserves the patch alongside PostgreSQL regression tests. The PR records 73 passing Vitest tests and nine passing Python verification tests. [Read the change and its verification](https://github.com/Allura-Ecosystem/Allura_Memory/pull/185/files) · [Read the PR summary](https://github.com/Allura-Ecosystem/Allura_Memory/pull/185)
+
+| Explore the system | What to look for |
+| --- | --- |
+| [Review decisions under failure](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/tests/decision-atomic.test.ts) | Two reviewers act on the same proposal, or an approval response gets lost. The tests check that the decision takes effect once. |
+| [A plugin from source to distribution](https://github.com/Allura-Ecosystem/allura-plugins/pull/12) | The Sakura Marginalia catalog change pins the source revision and records installation checks for Claude Code and Codex. |
+| [Product walkthrough](https://github.com/Allura-Ecosystem/Allura_Memory#how-it-works) | Follow a team's return policy from a source note through human review to a workspace-scoped answer. |
+
 ## What Allura is
 
 Allura is the ecosystem built around **one PostgreSQL engine holding governed memory** for AI agents. Its center is **Allura Memory**, a self-hosted, MCP-native memory and governance service. Around it are workflow plugins and runtime coordination protocols that follow the same evidence-first operating contract:
@@ -65,7 +75,7 @@ Understand **intent** → orchestrate **workflow** → use **tools and memory** 
   <a href="docs/images/an-answer-can-show-its-work.png"><img src="docs/images/an-answer-can-show-its-work.png" alt="An answer can show its work: the response is grounded and ready to use, linked to source evidence, approved memory, and decision record" width="900" /></a>
 </p>
 
-Every Allura result carries **provenance** (who recorded it), **citations** (where the information came from), and a **review trail** (why this answer was chosen). Transparency builds trust.
+An approved memory links a claim to its source and review decision. A reader can trace who reviewed the claim and which version they are using.
 
 ---
 
@@ -79,7 +89,7 @@ Before something becomes canonical truth in Allura's memory, a human reviews it.
 
 ---
 
-### 6. Everything stays traceable forever
+### 6. Corrections preserve earlier versions
 
 <p align="center">
   <a href="docs/images/memory-keeps-its-history.png"><img src="docs/images/memory-keeps-its-history.png" alt="Memory keeps its history: new versions supersede old ones without erasing evidence. Version 1 supersedes to Version 2 supersedes to Version 3, built on verified history" width="900" /></a>
@@ -95,24 +105,9 @@ Memory doesn't rewrite itself. New versions **supersede** old ones — the old s
   <a href="docs/images/enterprise-governance-safety.png"><img src="docs/images/enterprise-governance-safety.png" alt="Enterprise governance and safety architecture: policy hooks, human approval, and append-only audit evidence surrounding the agent workflow, leading to queued or authorized materialization" width="900" /></a>
 </p>
 
-Governance is not a layer bolted on after the fact — it wraps the agent workflow itself. **Policy hooks** apply rules as code before an action is taken, **human review** gates decisions that carry weight, and **append-only audit evidence** captures every decision and outcome. Nothing materializes without passing the gate: work is either **queued** for review or **authorized** to proceed.
+Workspaces control who can capture, review, and retrieve records. In the rebuild, a different authorized person reviews a proposed change before it becomes approved knowledge. The access tests cover invitations, grants, and changes of administrator. [Workspace access tests](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/tests/access.test.ts)
 
-### The controls
-
-| Control | How it is enforced |
-|---|---|
-| **Tenant isolation** | Every read and write carries a valid `group_id` (`allura-*`). PostgreSQL Row-Level Security enforces the boundary at the database, not just the application. |
-| **Policy gate** | `governance_check_gate` validates the action, tenant, and actor before a mutation is accepted. Invalid tenants and missing actions are rejected outright. |
-| **Human-in-the-loop** | Promotion to canonical memory routes through curator approval. Automated scoring proposes; it never silently declares truth. |
-| **Append-only evidence** | Event and trace rows are never updated or deleted. Corrections create a new version with a `SUPERSEDES` edge, preserving the original. |
-| **Edge access** | External access to the gateway runs through a Cloudflare tunnel with layered authentication. The service is not exposed directly. |
-| **Gateway auth** | MCP gateway requires token authentication, with documented key-rotation and break-glass procedures. |
-
-### The threat model
-
-Allura's [threat model](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/docs/enterprise/threat-model.md) is explicit about what it defends against — including **prompt and tool injection**, **memory poisoning**, **cross-tenant access**, **role forgery**, **evidence tampering**, and **replay abuse**. Retrieved memory and external content are treated as evidence, never as instructions.
-
-Hardening procedures — RLS policies, connection security, token and password rotation, backup and restore, retention and deletion, and break-glass access — are documented in the [hardening guide](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/docs/enterprise/hardening.md).
+The public product README lists the remaining hosted setup, real-user, accessibility, and operational recovery checks. [Current project status](https://github.com/Allura-Ecosystem/Allura_Memory#project-status)
 
 ---
 
@@ -127,6 +122,7 @@ Allura is organized as independent public repositories with explicit source and 
 | [team-durham](https://github.com/Allura-Ecosystem/team-durham) | Brand-production system with 12 canonical roles plus the `openagent` compatibility fallback | Canonical Team Durham source |
 | [mortagate](https://github.com/Allura-Ecosystem/mortagate) | Human-supervised mortgage evidence review for Microsoft Copilot Cowork | Canonical Mortgate product source |
 | [allura-plugins](https://github.com/Allura-Ecosystem/allura-plugins) | Distribution catalog, runtime manifests, model policy, and release validation | Pinned generated exports are downstream |
+| [bumblebee](https://github.com/Allura-Ecosystem/bumblebee) | Sakura Marginalia supply-chain evidence review | Canonical plugin source |
 | [.github](https://github.com/Allura-Ecosystem/.github) | Organization profile and community metadata | Maps the public repository surfaces |
 | [Allura-ecosystem](https://github.com/Allura-Ecosystem/Allura-ecosystem) | Organization map, shared doctrine, topology, and navigation | This public index |
 
@@ -134,47 +130,11 @@ Allura is organized as independent public repositories with explicit source and 
 
 ## Quick start
 
-### 1. Clone the map and the Brain
+The current Allura Memory rebuild lives in `foundation/` on the product repository's `main` branch. Its developer guide gives the pinned Bun and Node.js versions and the commands for installing dependencies and running the local checks. [Developer setup](https://github.com/Allura-Ecosystem/Allura_Memory#for-developers)
 
-```bash
-git clone https://github.com/Allura-Ecosystem/Allura-ecosystem.git
-git clone https://github.com/Allura-Ecosystem/Allura_Memory.git
-```
+To host an isolated instance, follow the [core setup guide](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/core-package/README.md). To connect a client, use the [SDK, CLI, and MCP guide](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/consumer-package/README.md).
 
-### 2. Start Allura Memory
-
-```bash
-cd Allura_Memory
-cp .env.example .env
-# Fill the required secrets and database values before starting.
-docker compose --env-file .env --env-file .env.local up -d
-curl http://localhost:6477/ready
-```
-
-The containerized gateway is published on host port `6477`. A directly launched development gateway defaults to `3201`.
-
-### 3. Connect an MCP client
-
-```json
-{
-  "mcpServers": {
-    "allura": {
-      "url": "http://localhost:6477/mcp"
-    }
-  }
-}
-```
-
-Every memory call must include a valid `group_id`; write operations also carry actor identity for provenance.
-
-### 4. Add the plugin catalog
-
-```text
-/plugin marketplace add Allura-Ecosystem/allura-plugins
-/plugin install allura-cowork@allura-ecosystem
-/plugin install team-durham@allura-ecosystem
-/plugin install team-ram-coding@allura-ecosystem
-```
+For Claude Code, Codex, or Hermes plugin installation, select your runtime in the [plugin catalog](https://github.com/Allura-Ecosystem/allura-plugins).
 
 ---
 
