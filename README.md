@@ -15,6 +15,12 @@
 
 **Sabir Asheed · Backend engineering and AI infrastructure.** A legacy memory export needed to return only the records a caller could access in a particular workspace. Sabir authored the merged repair bundle, which preserves the patch alongside PostgreSQL regression tests. The PR records 73 passing Vitest tests and nine passing Python verification tests. [Read the change and its verification](https://github.com/Allura-Ecosystem/Allura_Memory/pull/185/files) · [Read the PR summary](https://github.com/Allura-Ecosystem/Allura_Memory/pull/185)
 
+![Allura review queue showing a proposed 30-day return window, its source note, and the reviewer’s reason for approval](https://raw.githubusercontent.com/Allura-Ecosystem/Allura_Memory/17f07a13470b388e1e6aa99dac795ef95e4e6fe7/public/readme/dashboard-review.png)
+
+*The Allura dashboard uses fictional support data here. A reviewer can compare the proposed return window with the original note before approving the change.*
+
+To inspect Sabir’s export repair, start with the [implementation patch](https://github.com/Allura-Ecosystem/Allura_Memory/blob/f3207655515c601c1e8822f7bdf583d126182825/docs/operations/legacy-runtime-export-repair/memory-export-repair.patch), then read the [PostgreSQL regression tests](https://github.com/Allura-Ecosystem/Allura_Memory/blob/f3207655515c601c1e8822f7bdf583d126182825/docs/operations/legacy-runtime-export-repair/tests/scoped-export.pglite.test.ts) that verify records from another workspace stay out of the export.
+
 | Explore the system | What to look for |
 | --- | --- |
 | [Review decisions under failure](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/tests/decision-atomic.test.ts) | Two reviewers act on the same proposal, or an approval response gets lost. The tests check that the decision takes effect once. |
