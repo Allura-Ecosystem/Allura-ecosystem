@@ -8,7 +8,35 @@ Use **64-bit Ubuntu 24.04** to follow the same Linux setup as the project's CI. 
 | [Exercise the database and dashboard](#run-the-docker-backed-tests) | Browser and database tests exercise real components against a temporary PostgreSQL instance. |
 | [Run an isolated instance](#run-an-isolated-instance) | A packaged service listens on loopback. Authorized users can open the dashboard and review a proposal. |
 
-## Install Docker Engine
+## Install the toolchain and check the source
+
+Install the Linux packages used by the development and client tests.
+
+```sh
+sudo apt-get update
+sudo apt-get install -y git curl ca-certificates tar unzip libsecret-tools gnome-keyring dbus-daemon libglib2.0-bin util-linux
+```
+
+Install **Node.js 24.19.0** for your architecture. If you use nvm, run `nvm install 24.19.0` and `nvm use 24.19.0`. With that Node installation active, install **Bun 1.3.14** using its bundled npm. Check both versions before cloning. [Node.js 24.19.0 downloads](https://nodejs.org/dist/v24.19.0/) · [Bun 1.3.14 release](https://github.com/oven-sh/bun/releases/tag/bun-v1.3.14)
+
+```sh
+npm install --global bun@1.3.14
+node --version   # v24.19.0
+bun --version    # 1.3.14
+git clone --branch main https://github.com/Allura-Ecosystem/Allura_Memory.git
+cd Allura_Memory/foundation
+bun run check:toolchain
+bun run install:frozen
+bun run check
+```
+
+Run the remaining source commands from `foundation/`. A successful `check` exits zero after unit tests, TypeScript checks, and lint. If the toolchain check reports another version, inspect `command -v node` and `command -v bun` in the same shell. [Product development guide](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/DEVELOPMENT.md)
+
+## Run the Docker-backed tests
+
+Start from the checked source in `Allura_Memory/foundation/`. This path adds Docker, Chromium, and the embedding model to exercise the database and dashboard together.
+
+### Install Docker Engine
 
 If Docker is already running, skip to the verification commands below. For a **fresh Ubuntu host**, install Docker Engine from Docker's signed apt repository. For a host with an existing container runtime, check Docker's conflicting-package and upgrade guidance first. [Docker's Ubuntu installation guide](https://docs.docker.com/engine/install/ubuntu/)
 
@@ -38,30 +66,7 @@ docker version
 docker run --rm hello-world
 ```
 
-## Install the toolchain and check the source
-
-Install the Linux packages used by the development and client tests.
-
-```sh
-sudo apt-get install -y git curl ca-certificates tar unzip libsecret-tools gnome-keyring dbus-daemon libglib2.0-bin util-linux
-```
-
-Install **Node.js 24.19.0** for your architecture. If you use nvm, run `nvm install 24.19.0` and `nvm use 24.19.0`. With that Node installation active, install **Bun 1.3.14** using its bundled npm. Check both versions before cloning. [Node.js 24.19.0 downloads](https://nodejs.org/dist/v24.19.0/) · [Bun 1.3.14 release](https://github.com/oven-sh/bun/releases/tag/bun-v1.3.14)
-
-```sh
-npm install --global bun@1.3.14
-node --version   # v24.19.0
-bun --version    # 1.3.14
-git clone --branch main https://github.com/Allura-Ecosystem/Allura_Memory.git
-cd Allura_Memory/foundation
-bun run check:toolchain
-bun run install:frozen
-bun run check
-```
-
-Run the remaining source commands from `foundation/`. A successful `check` exits zero after unit tests, TypeScript checks, and lint. If the toolchain check reports another version, inspect `command -v node` and `command -v bun` in the same shell. [Product development guide](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/DEVELOPMENT.md)
-
-## Run the Docker-backed tests
+### Run the integration suite
 
 The first run needs network access for Chromium, its Linux dependencies, the pinned public embedding model, and the PostgreSQL image. Use the Playwright CLI installed by the lockfile. The model preparation command runs CPU inference and reports 384 dimensions. Run it without model-service credentials.
 
@@ -75,7 +80,7 @@ The harness creates its own PostgreSQL 16.15 container, binds an available loopb
 
 ## Run an isolated instance
 
-For a persistent dashboard, package the application from `foundation/`. Each command prints the archive path, its SHA-256 digest, and the receipt path. Keep the output directory outside the source checkout.
+For a persistent dashboard, complete the [source setup](#install-the-toolchain-and-check-the-source) and [verify Docker](#install-docker-engine). You can go directly from there to packaging the application in `foundation/`. Each command prints the archive path, its SHA-256 digest, and the receipt path. Keep the output directory outside the source checkout.
 
 ```sh
 mkdir -p "$HOME/.local/share/allura-dev"
