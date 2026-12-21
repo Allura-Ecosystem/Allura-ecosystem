@@ -4,7 +4,9 @@
 
 <h1 align="center">Memory That Shows Its Work</h1>
 
-A support team changes its return window from 14 days to 30. Both numbers are still in chat history. Which answer should an assistant give a customer? Allura keeps the source note, the wording a teammate approved, and the workspace where that decision applies. An authorized assistant can retrieve the reviewed policy in a new conversation.
+**Allura gives AI assistants a shared memory of what your team has approved.**
+
+A support team changes its return window from 14 days to 30. The next day, a customer asks, “How long do I have to send this back?” In a fresh chat, an assistant with access can find the approved 30-day policy even though the customer used different words. A teammate looking into an older case can still see when the 14-day policy was replaced and why.
 
 [Review Sabir’s work](#engineering-work-you-can-inspect) · [Explore the code](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/DEVELOPMENT.md#follow-a-change-through-the-code) · [Run Allura locally](docs/developer-setup.md)
 
@@ -26,7 +28,11 @@ To inspect Sabir’s export repair, start with the [implementation patch](https:
 
 ## How it works
 
-Allura Memory is a self-hosted service for people and AI tools. A contributor saves evidence, a second authorized person reviews a proposed change, and assistants can retrieve the approved version within their workspace. Later corrections retain a link to the earlier decision.
+**See what applies now and how it changed.** When a reviewer approves a correction, Allura records a new version and links it to the version it replaces. Everyday search presents the current approved version within the caller’s workspace. An authorized history lookup can still follow the older version back to its source and review.
+
+**Find the policy even when the wording changes.** In hybrid search, keyword matches help with terms like “return window,” while semantic matches can help with questions like “When do I have to send it back?” Combining those signals makes it easier to find the approved policy across conversations.
+
+The version history forms a **temporal knowledge graph**. Immutable supersession edges show which version replaced which, and the default search filters to current versions before ranking. In hybrid mode, Allura uses **reciprocal rank fusion** to combine PostgreSQL full-text rankings with cosine similarity over normalized, 384-dimensional embeddings. [Versioning rules](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/migrations/006-corrections.sql) · [Search implementation](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/src/retrieval-index.ts) · [Retrieval tests](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/tests/retrieval.test.ts)
 
 ![Memory lifecycle from source capture through proposal, human review, approval, scoped retrieval, and revision](docs/images/infographic-governed-memory-lifecycle-digital-v1.png)
 
