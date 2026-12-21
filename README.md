@@ -11,6 +11,8 @@
 
 ---
 
+[Install Docker and set up Allura for development](docs/developer-setup.md) · [Follow a change through the code](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/DEVELOPMENT.md#follow-a-change-through-the-code)
+
 ## Engineering work you can inspect
 
 **Sabir Asheed · Backend engineering and AI infrastructure.** A legacy memory export needed to return only the records a caller could access in a particular workspace. Sabir authored the merged repair bundle, which preserves the patch alongside PostgreSQL regression tests. The PR records 73 passing Vitest tests and nine passing Python verification tests. [Read the change and its verification](https://github.com/Allura-Ecosystem/Allura_Memory/pull/185/files) · [Read the PR summary](https://github.com/Allura-Ecosystem/Allura_Memory/pull/185)
@@ -136,9 +138,9 @@ Allura is organized as independent public repositories with explicit source and 
 
 ## Quick start
 
-The current Allura Memory rebuild lives in `foundation/` on the product repository's `main` branch. Its developer guide gives the pinned Bun and Node.js versions and the commands for installing dependencies and running the local checks. [Developer setup](https://github.com/Allura-Ecosystem/Allura_Memory#for-developers)
+Start on Ubuntu 24.04 with Git, Bun 1.3.14, and Node.js 24.19.0. Docker runs the disposable PostgreSQL integration database. The setup guide includes the Docker installation, Linux client dependencies, browser and model preparation, and the commands for running the checks. [Developer setup](docs/developer-setup.md)
 
-To host an isolated instance, follow the [core setup guide](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/core-package/README.md). To connect a client, use the [SDK, CLI, and MCP guide](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/consumer-package/README.md).
+To try the dashboard with your own team, build the core package and connect it to a dedicated database and your authorized identity configuration. [Run an isolated instance](docs/developer-setup.md#run-an-isolated-instance)
 
 For Claude Code, Codex, or Hermes plugin installation, select your runtime in the [plugin catalog](https://github.com/Allura-Ecosystem/allura-plugins).
 
@@ -150,7 +152,8 @@ For Claude Code, Codex, or Hermes plugin installation, select your runtime in th
 |---|---|
 | Full ecosystem inventory | [ECOSYSTEM.md](ECOSYSTEM.md) |
 | Brain setup and MCP API | [Allura_Memory README](https://github.com/Allura-Ecosystem/Allura_Memory) |
-| Canonical architecture | [Allura Blueprint](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/docs/allura/BLUEPRINT.md) |
+| Current implementation and code map | [Development guide](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/DEVELOPMENT.md) |
+| Earlier architecture and design decisions | [Allura Blueprint](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/docs/allura/BLUEPRINT.md) |
 | Decisions and risks | [Risks and Decisions](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/docs/allura/RISKS-AND-DECISIONS.md) |
 | Plugin catalog | [allura-plugins](https://github.com/Allura-Ecosystem/allura-plugins) |
 
