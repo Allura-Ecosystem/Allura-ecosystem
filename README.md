@@ -8,7 +8,9 @@
 
 A support team changes its return window from 14 days to 30. The next day, a customer asks, “How long do I have to send this back?” In a fresh chat, an assistant with access can find the approved 30-day policy even though the customer used different words. A teammate looking into an older case can still see when the 14-day policy was replaced and why.
 
-[Review Sabir’s work](#engineering-work-you-can-inspect) · [Explore the code](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/DEVELOPMENT.md#follow-a-change-through-the-code) · [Run Allura locally](docs/developer-setup.md)
+[Watch the 60-second walkthrough](docs/return-policy-walkthrough.md) · [Review Sabir’s work](#engineering-work-you-can-inspect) · [Explore the code](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/DEVELOPMENT.md#follow-a-change-through-the-code) · [Run from source](docs/developer-setup.md)
+
+**Available for source evaluation.** Build Allura Memory and its client from a checkout. See the product README for release status and reuse terms. [Product status](https://github.com/Allura-Ecosystem/Allura_Memory#project-status) · [Verified product CI](https://github.com/Allura-Ecosystem/Allura_Memory/actions/runs/50664909302) · [Reuse terms](https://github.com/Allura-Ecosystem/Allura_Memory#license)
 
 ## Engineering work you can inspect
 
@@ -24,7 +26,7 @@ To inspect Sabir’s export repair, start with the [implementation patch](https:
 | --- | --- |
 | [Review decisions under failure](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/tests/decision-atomic.test.ts) | Two reviewers act on the same proposal, or an approval response gets lost. The tests check that the decision takes effect once. |
 | [A plugin from source to distribution](https://github.com/Allura-Ecosystem/allura-plugins/pull/12) | The Sakura Marginalia catalog change pins the source revision and records installation checks for Claude Code and Codex. |
-| [Product walkthrough](https://github.com/Allura-Ecosystem/Allura_Memory#how-it-works) | Follow a team's return policy from a source note through human review to a workspace-scoped answer. |
+| [Return-policy walkthrough](docs/return-policy-walkthrough.md) | See independent approval, a differently worded search, and the superseded version in the Memory Map. |
 
 ## How it works
 
@@ -92,9 +94,13 @@ The README visuals use the canonical Allura system: **Deep Navy `#1A2B4A`** for 
 
 ---
 
+## Support
+
+Use [Allura Memory issues](https://github.com/Allura-Ecosystem/Allura_Memory/issues) for public setup questions and bug reports. Follow the [organization security policy](https://github.com/Allura-Ecosystem/.github/blob/main/SECURITY.md) to report vulnerabilities privately.
+
 ## License
 
-Allura repositories publish their own license terms. Check the target repository before redistributing code or assets.
+The Allura Memory source tree has no root license file. Its README directs anyone seeking reuse or redistribution terms to the project owner. Check each ecosystem repository for its applicable terms. [Allura Memory license statement](https://github.com/Allura-Ecosystem/Allura_Memory#license)
 
 <p align="center">
   <em>Memory is the foundation. Intelligence is the outcome.</em>
