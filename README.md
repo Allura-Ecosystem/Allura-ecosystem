@@ -4,14 +4,9 @@
 
 <h1 align="center">Memory That Shows Its Work</h1>
 
-<p align="center">
-  <strong>A governed memory ecosystem for AI agents.</strong><br/>
-  Capture activity, govern durable knowledge, and return scoped context with inspectable provenance.
-</p>
+A support team changes its return window from 14 days to 30. Both numbers are still in chat history. Which answer should an assistant give a customer? Allura keeps the source note, the wording a teammate approved, and the workspace where that decision applies. An authorized assistant can retrieve the reviewed policy in a new conversation.
 
----
-
-[Install Docker and set up Allura for development](docs/developer-setup.md) · [Follow a change through the code](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/DEVELOPMENT.md#follow-a-change-through-the-code)
+[Review Sabir’s work](#engineering-work-you-can-inspect) · [Explore the code](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/DEVELOPMENT.md#follow-a-change-through-the-code) · [Run Allura locally](docs/developer-setup.md)
 
 ## Engineering work you can inspect
 
@@ -29,89 +24,15 @@ To inspect Sabir’s export repair, start with the [implementation patch](https:
 | [A plugin from source to distribution](https://github.com/Allura-Ecosystem/allura-plugins/pull/12) | The Sakura Marginalia catalog change pins the source revision and records installation checks for Claude Code and Codex. |
 | [Product walkthrough](https://github.com/Allura-Ecosystem/Allura_Memory#how-it-works) | Follow a team's return policy from a source note through human review to a workspace-scoped answer. |
 
-## What Allura is
-
-Allura is the ecosystem built around **one PostgreSQL engine holding governed memory** for AI agents. Its center is **Allura Memory**, a self-hosted, MCP-native memory and governance service. Around it are workflow plugins and runtime coordination protocols that follow the same evidence-first operating contract:
-
-> **Logs are not knowledge. Knowledge is earned, versioned, scoped, and approved.**
-
-### The three promises
-
-| Promise | What it means |
-|---|---|
-| **Memory** | Agents retrieve useful context across sessions without treating every old trace as truth. |
-| **Connection** | Claude, Codex, and specialist workflows coordinate through governed interfaces. |
-| **Clarity** | Canonical memory retains tenant scope, lifecycle state, provenance, and version lineage. |
-
----
-
 ## How it works
 
-### 1. One system, five pillars
+Allura Memory is a self-hosted service for people and AI tools. A contributor saves evidence, a second authorized person reviews a proposed change, and assistants can retrieve the approved version within their workspace. Later corrections retain a link to the earlier decision.
 
-<p align="center">
-  <a href="docs/images/framework-and-harness.png"><img src="docs/images/framework-and-harness.png" alt="Allura Agentic AI Framework & Harness: governed memory, controlled workflows, MCP tools, evidence, evaluation, and repeatability around a PostgreSQL foundation" width="900" /></a>
-</p>
+![Memory lifecycle from source capture through proposal, human review, approval, scoped retrieval, and revision](docs/images/infographic-governed-memory-lifecycle-digital-v1.png)
 
-Allura is built around one PostgreSQL engine holding **governed memory** (evidence + semantic knowledge), **controlled workflows** (clear intent, guardrails, safe execution), **MCP tools** (integration with Claude, Codex, specialist runtimes), **evidence + evaluation** (traceable sources and repeatability), and **persistent context** (curated memory that evolves while preserving relationships).
-
----
-
-### 2. The core: one database, two logical layers
-
-<p align="center">
-  <a href="docs/images/persistent-agent-memory.png"><img src="docs/images/persistent-agent-memory.png" alt="Persistent agent memory architecture: one PostgreSQL engine with episodic evidence and canonical graph tables, governed retrieval, persistent context, and tenant-aware controls" width="900" /></a>
-</p>
-
-Inside one PostgreSQL engine live two distinct layers: **episodic evidence** (raw interactions, observations, and events stored as verifiable records) and **canonical graph tables** (entities, relationships, and facts structured for semantic understanding). Conversations and events flow in → trusted context flows out, with governed access and tenant-aware controls.
-
----
-
-### 3. Every request follows a controlled path
-
-<p align="center">
-  <a href="docs/images/agent-runtime-request-flow.png"><img src="docs/images/agent-runtime-request-flow.png" alt="One request through the Allura agent runtime: from request through intent, workflow, tools+memory, response, to connected result, wrapped in policy and checkpoints" width="900" /></a>
-</p>
-
-Understand **intent** → orchestrate **workflow** → use **tools and memory** → deliver evidence-backed **response** → return **connected result**. All governed by policy checkpoints and designed to be repeatable. Quality checks happen at every step.
-
----
-
-### 4. Answers ground in evidence
-
-<p align="center">
-  <a href="docs/images/an-answer-can-show-its-work.png"><img src="docs/images/an-answer-can-show-its-work.png" alt="An answer can show its work: the response is grounded and ready to use, linked to source evidence, approved memory, and decision record" width="900" /></a>
-</p>
-
-An approved memory links a claim to its source and review decision. A reader can trace who reviewed the claim and which version they are using.
-
----
-
-### 5. Humans approve before truth is written
-
-<p align="center">
-  <a href="docs/images/people-review-important-changes.png"><img src="docs/images/people-review-important-changes.png" alt="People review important changes: canonical memory requires accountable approval. Proposal → policy check → human review → approved and queued" width="900" /></a>
-</p>
-
-Before something becomes canonical truth in Allura's memory, a human reviews it. **Proposal** → **policy check** → **human review** → **approved and queued**. This HITL gate ensures durable knowledge is not written autonomously.
-
----
-
-### 6. Corrections preserve earlier versions
-
-<p align="center">
-  <a href="docs/images/memory-keeps-its-history.png"><img src="docs/images/memory-keeps-its-history.png" alt="Memory keeps its history: new versions supersede old ones without erasing evidence. Version 1 supersedes to Version 2 supersedes to Version 3, built on verified history" width="900" /></a>
-</p>
-
-Memory doesn't rewrite itself. New versions **supersede** old ones — the old stays visible and traceable. **Version 1** is preserved, **version 2** records what changed and why, **version 3** is current but built on verified history. Append-only evidence and immutable versioning mean every update is auditable.
-
----
+[Architecture diagrams](docs/architecture-diagrams.md) · [Human review in detail](docs/images/people-review-important-changes.png)
 
 ## Security and governance
-
-<p align="center">
-  <a href="docs/images/enterprise-governance-safety.png"><img src="docs/images/enterprise-governance-safety.png" alt="Enterprise governance and safety architecture: policy hooks, human approval, and append-only audit evidence surrounding the agent workflow, leading to queued or authorized materialization" width="900" /></a>
-</p>
 
 Workspaces control who can capture, review, and retrieve records. In the rebuild, a different authorized person reviews a proposed change before it becomes approved knowledge. The access tests cover invitations, grants, and changes of administrator. [Workspace access tests](https://github.com/Allura-Ecosystem/Allura_Memory/blob/main/foundation/tests/access.test.ts)
 
